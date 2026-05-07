@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Automatic Music Classification</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- HOME PAGE -->
+    <section id="homePage" class="page active">
+
+        <div class="book-container" id="book">
+
+            <div class="book-image"></div>
+
+            <div class="book-half left-half"></div>
+
+            <div class="book-half right-half"></div>
+
+            <div class="welcome-text">
+                Welcome to the <br>
+                Automatic Music Classification
+            </div>
+
+        </div>
+
+        <div class="overlay" id="overlay">
+            Press any key to continue...
+        </div>
+
+    </section>
+
+    <!-- UPLOAD PAGE -->
+    <section id="uploadPage" class="page">
+
+        <h1>Upload an Audio File for Prediction</h1>
+
+        <div class="container">
+
+            <form method="POST"
+                  action="/predict"
+                  enctype="multipart/form-data">
+
+                <input type="file"
+                       name="file"
+                       accept="audio/*"
+                       required>
+
+                <br>
+
+                <button type="submit">
+                    Upload and Predict Genre
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
